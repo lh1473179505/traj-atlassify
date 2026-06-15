@@ -82,5 +82,15 @@ describe('renderer/utils/system/links.ts', () => {
 
       expect(openExternalLinkSpy).toHaveBeenCalledWith(mockNotificationUrl);
     });
+
+    it('openNotification should fallback to notification url when entity url is empty string', async () => {
+      const mockNotif = mockSingleAtlassifyNotification;
+      mockNotif.entity.url = '' as Link;
+      const mockNotificationUrl = mockNotif.url;
+
+      await openNotification(mockNotif);
+
+      expect(openExternalLinkSpy).toHaveBeenCalledWith(mockNotificationUrl);
+    });
   });
 });
