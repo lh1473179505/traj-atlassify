@@ -73,9 +73,19 @@ describe('renderer/utils/system/links.ts', () => {
       expect(openExternalLinkSpy).toHaveBeenCalledWith(mockNotificationUrl);
     });
 
-    it('openNotification should fallback to notification url when entity url is not available', async () => {
+    it('openNotification should fallback to notification url when entity url is null', async () => {
       const mockNotif = mockSingleAtlassifyNotification;
       mockNotif.entity.url = null;
+      const mockNotificationUrl = mockNotif.url;
+
+      await openNotification(mockNotif);
+
+      expect(openExternalLinkSpy).toHaveBeenCalledWith(mockNotificationUrl);
+    });
+
+    it('openNotification should fallback to notification url when entity url is empty string', async () => {
+      const mockNotif = mockSingleAtlassifyNotification;
+      mockNotif.entity.url = '' as unknown as string;
       const mockNotificationUrl = mockNotif.url;
 
       await openNotification(mockNotif);
