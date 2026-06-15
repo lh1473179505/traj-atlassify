@@ -129,6 +129,19 @@ describe('renderer/utils/products/inference.ts', () => {
         ).toBe(expected);
       });
 
+      it('falls back to jira when path is null', async () => {
+        const mockNotification = {
+          ...createProductNotificationMock('jira'),
+          content: { path: null },
+        } as unknown as AtlassianHeadNotificationFragment;
+        expect(
+          await inferAtlassianProduct(
+            mockAtlassianCloudAccount,
+            mockNotification,
+          ),
+        ).toBe(PRODUCTS.jira);
+      });
+
       it('falls back to jira when empty path', async () => {
         const mockNotification = {
           ...createProductNotificationMock('jira'),

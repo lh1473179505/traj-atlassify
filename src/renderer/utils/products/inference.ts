@@ -106,7 +106,7 @@ async function lookupJiraProjectType(
   account: Account,
   headNotification: AtlassianHeadNotificationFragment,
 ): Promise<AtlassianProduct> {
-  if (headNotification.content.path.length === 0) {
+  if (!headNotification.content.path?.length) {
     return PRODUCTS.jira;
   }
 
