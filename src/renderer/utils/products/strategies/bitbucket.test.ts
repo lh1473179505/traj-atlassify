@@ -62,4 +62,16 @@ describe('renderer/utils/products/strategies/bitbucket', () => {
       'myorg/notifications-test',
     );
   });
+
+  it('extractRepositoryName returns empty string when entity url is null', () => {
+    const notification = {
+      ...mockSingleAtlassifyNotification,
+      entity: {
+        ...mockSingleAtlassifyNotification.entity,
+        url: null,
+      },
+    } as unknown as AtlassifyNotification;
+
+    expect(extractRepositoryName(notification)).toBe('');
+  });
 });

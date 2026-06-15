@@ -5,6 +5,10 @@ import { DefaultStrategy } from './default';
 export function extractRepositoryName(
   notification: AtlassifyNotification,
 ): string {
+  if (!notification.entity.url) {
+    return '';
+  }
+
   return notification.entity.url.split('/').slice(3, 5).join('/');
 }
 
