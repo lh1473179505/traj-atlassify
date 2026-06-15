@@ -19,6 +19,13 @@ describe('renderer/utils/notifications/formatters.ts', () => {
       );
     });
 
+    it('formatProperCase - hyphenated words', () => {
+      expect(formatProperCase('cross-repo')).toBe('Cross-Repo');
+      expect(formatProperCase('CROSS-REPO')).toBe('Cross-Repo');
+      expect(formatProperCase('multi-word-test')).toBe('Multi-Word-Test');
+      expect(formatProperCase('pre-release build')).toBe('Pre-Release Build');
+    });
+
     describe('formatNativeNotificationFooterText', () => {
       it('use entity title when available ', () => {
         expect(

@@ -6,6 +6,7 @@ import { getProductStrategy } from '../products';
 
 /**
  * Formats a string to proper case (capitalizes the first letter of each word).
+ * Hyphens are treated as word boundaries (e.g. "cross-repo" → "Cross-Repo").
  *
  * @param text - The string to format.
  * @returns The proper-cased string, or an empty string if the input is falsy.
@@ -15,10 +16,12 @@ export function formatProperCase(text: string) {
     return '';
   }
 
-  return text.replace(/\w+/g, (word) => {
-    // Convert to proper case (capitalize first letter of each word)
-    return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-  });
+  return text.replace(
+    /[a-zA-Z\u00C0-\u024F]+(?:['''][a-zA-Z\u00C0-\u024F]+)*/g,
+    (segment) => {
+      return segment.charAt(0).toUpperCase() + segment.slice(1).toLowerCase();
+    },
+  );
 }
 
 /**
