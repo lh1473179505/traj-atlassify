@@ -180,7 +180,10 @@ describe('renderer/utils/notifications/group.ts', () => {
 
   describe('getFlattenedNotificationsByProduct', () => {
     it('returns product-grouped order when groupNotificationsByProduct is true', () => {
-      useSettingsStore.setState({ groupNotificationsByProduct: true });
+      useSettingsStore.setState({
+        groupNotificationsByProduct: true,
+        groupNotificationsByProductAlphabetically: false,
+      });
 
       const notifications: AtlassifyNotification[] = [
         createMockNotificationForProductType('1', 'bitbucket'),
@@ -196,23 +199,47 @@ describe('renderer/utils/notifications/group.ts', () => {
 
     it('returns product-grouped order when groupNotificationsByProductAlphabetically is true', () => {
       useSettingsStore.setState({
+        groupNotificationsByProduct: false,
         groupNotificationsByProductAlphabetically: true,
       });
 
       const notifications: AtlassifyNotification[] = [
-        createMockNotificationForProductType('1', 'bitbucket'),
-        createMockNotificationForProductType('2', 'confluence'),
-        createMockNotificationForProductType('3', 'bitbucket'),
-        createMockNotificationForProductType('4', 'confluence'),
+        createMockNotificationForProductType('1', 'jira'),
+        createMockNotificationForProductType('2', 'bitbucket'),
+        createMockNotificationForProductType('3', 'confluence'),
+        createMockNotificationForProductType('4', 'jira'),
       ];
 
       const result = getFlattenedNotificationsByProduct(notifications);
 
-      expect(result.map((n) => n.id)).toEqual(['1', '3', '2', '4']);
+      // Alphabetical by product type: bitbucket, confluence, jira
+      expect(result.map((n) => n.id)).toEqual(['2', '3', '1', '4']);
+    });
+
+    it('returns first-seen product order when only groupNotificationsByProduct is true', () => {
+      useSettingsStore.setState({
+        groupNotificationsByProduct: true,
+        groupNotificationsByProductAlphabetically: false,
+      });
+
+      const notifications: AtlassifyNotification[] = [
+        createMockNotificationForProductType('1', 'jira'),
+        createMockNotificationForProductType('2', 'bitbucket'),
+        createMockNotificationForProductType('3', 'confluence'),
+        createMockNotificationForProductType('4', 'jira'),
+      ];
+
+      const result = getFlattenedNotificationsByProduct(notifications);
+
+      // First-seen order: jira, bitbucket, confluence
+      expect(result.map((n) => n.id)).toEqual(['1', '4', '2', '3']);
     });
 
     it('returns natural account order when both flags are false', () => {
-      useSettingsStore.setState({ groupNotificationsByProduct: false });
+      useSettingsStore.setState({
+        groupNotificationsByProduct: false,
+        groupNotificationsByProductAlphabetically: false,
+      });
 
       const notifications: AtlassifyNotification[] = [
         createMockNotificationForProductType('1', 'bitbucket'),
@@ -230,7 +257,10 @@ describe('renderer/utils/notifications/group.ts', () => {
     });
 
     it('handles notifications without product data when grouped', () => {
-      useSettingsStore.setState({ groupNotificationsByProduct: true });
+      useSettingsStore.setState({
+        groupNotificationsByProduct: true,
+        groupNotificationsByProductAlphabetically: false,
+      });
 
       const notifications: AtlassifyNotification[] = [
         createMockNotificationForProductType('1', 'bitbucket'),
@@ -244,7 +274,10 @@ describe('renderer/utils/notifications/group.ts', () => {
     });
 
     it('preserves notifications without product data when not grouped', () => {
-      useSettingsStore.setState({ groupNotificationsByProduct: false });
+      useSettingsStore.setState({
+        groupNotificationsByProduct: false,
+        groupNotificationsByProductAlphabetically: false,
+      });
 
       const notifications: AtlassifyNotification[] = [
         createMockNotificationForProductType('1', 'bitbucket'),
