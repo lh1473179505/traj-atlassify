@@ -90,7 +90,7 @@ export function inferNotificationEngagementState(
     return 'comment';
   }
 
-  if (/ reacted.+to your /.exec(notification.message)) {
+  if (/ reacted.+to your /s.exec(notification.message)) {
     return 'reaction';
   }
 
