@@ -110,6 +110,28 @@ describe('renderer/utils/notifications/filters/engagement.ts', () => {
       );
     });
 
+    it('should infer reaction engagement state with line break', () => {
+      const mockNotification = {
+        ...mockSingleAtlassifyNotification,
+        message: 'someone reacted 🍻\nto your comment',
+      } as AtlassifyNotification;
+
+      expect(inferNotificationEngagementState(mockNotification)).toBe(
+        'reaction',
+      );
+    });
+
+    it('should infer reaction engagement state with CRLF', () => {
+      const mockNotification = {
+        ...mockSingleAtlassifyNotification,
+        message: 'someone reacted 🍻\r\nto your comment',
+      } as AtlassifyNotification;
+
+      expect(inferNotificationEngagementState(mockNotification)).toBe(
+        'reaction',
+      );
+    });
+
     it('should return null if no engagement state can be inferred from message', () => {
       const mockNotification = {
         ...mockSingleAtlassifyNotification,
