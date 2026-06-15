@@ -211,6 +211,26 @@ describe('renderer/utils/notifications/group.ts', () => {
       expect(result.map((n) => n.id)).toEqual(['1', '3', '2', '4']);
     });
 
+    it('sorts flattened results alphabetically by product type when only alphabetical flag is true', () => {
+      useSettingsStore.setState({
+        groupNotificationsByProduct: false,
+        groupNotificationsByProductAlphabetically: true,
+      });
+
+      const notifications: AtlassifyNotification[] = [
+        createMockNotificationForProductType('1', 'jira'),
+        createMockNotificationForProductType('2', 'bitbucket'),
+        createMockNotificationForProductType('3', 'confluence'),
+        createMockNotificationForProductType('4', 'jira'),
+        createMockNotificationForProductType('5', 'bitbucket'),
+      ];
+
+      const result = getFlattenedNotificationsByProduct(notifications);
+
+      // alphabetical: bitbucket < confluence < jira
+      expect(result.map((n) => n.id)).toEqual(['2', '5', '3', '1', '4']);
+    });
+
     it('returns natural account order when both flags are false', () => {
       useSettingsStore.setState({ groupNotificationsByProduct: false });
 

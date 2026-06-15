@@ -100,10 +100,13 @@ export function getFlattenedNotificationsByProduct(
     groupNotificationsByProductAlphabetically: groupAlphabetically,
   } = useSettingsStore.getState();
 
-  if (groupByProduct || groupAlphabetically) {
-    const productGroups = groupNotificationsByProduct(notifications);
+  if (groupAlphabetically) {
+    return groupNotificationsByProductEntries(notifications, true)
+      .flatMap(([, group]) => group);
+  }
 
-    return Array.from(productGroups.values()).flat();
+  if (groupByProduct) {
+    return Array.from(groupNotificationsByProduct(notifications).values()).flat();
   }
 
   return notifications;
