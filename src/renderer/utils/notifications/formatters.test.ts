@@ -17,6 +17,10 @@ describe('renderer/utils/notifications/formatters.ts', () => {
       expect(formatProperCase('OUTDATED discussion')).toBe(
         'Outdated Discussion',
       );
+      expect(formatProperCase('hello-world')).toBe('Hello-World');
+      expect(formatProperCase('in-progress')).toBe('In-Progress');
+      expect(formatProperCase('HELLO-WORLD foo')).toBe('Hello-World Foo');
+      expect(formatProperCase('one-two-three')).toBe('One-Two-Three');
     });
 
     describe('formatNativeNotificationFooterText', () => {

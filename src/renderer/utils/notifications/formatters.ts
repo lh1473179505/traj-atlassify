@@ -15,10 +15,14 @@ export function formatProperCase(text: string) {
     return '';
   }
 
-  return text.replace(/\w+/g, (word) => {
-    // Convert to proper case (capitalize first letter of each word)
-    return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-  });
+  return text
+    .split(/(\s+|-)/g)
+    .map((part) =>
+      /^[\s-]$/.test(part) || part === ''
+        ? part
+        : part.charAt(0).toUpperCase() + part.slice(1).toLowerCase(),
+    )
+    .join('');
 }
 
 /**
